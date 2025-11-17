@@ -10,6 +10,7 @@ import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
 import com.team6560.frc2025.utility.Enums.*;
 
@@ -85,6 +86,80 @@ public final class Constants {
     
   }
 
+  public static final class ShooterConstants{
+    public static int FLYWHEEL_LEFT_ID = 99;
+    public static int FLYWHEEL_RIGHT_ID = 98;
+    public static int HOOD_MOTOR_ID = 97; 
+
+    
+    public static final double HOOD_GEAR_RATIO = 0.283;  
+    public static final double HOOD_MIN_ANGLE = 0.0;     
+    public static final double HOOD_MAX_ANGLE = 60.0;    
+    public static final double HOOD_IDLE_ANGLE = 20.0;   
+
+    public static final double LIMELIGHT_HEIGHT = 24.0; 
+    public static final double LIMELIGHT_ANGLE = 32.0; 
+    public static final double TARGET_HEIGHT = 104.0;
+
+
+    public static final double kP = 0.00018; 
+    public static final double kI = 0.0;
+    public static final double kD = 0.0;
+    public static final double kF = 0.000175; 
+
+    public static final double MAX_RPM = 5700.0;
+    public static final double IDLE_RPM = 200.0; 
+
+    // tolerance for "ready to shoot" 
+    public static final double RPM_TOLERANCE = 100.0;
+    public static final double HOOD_TOLERANCE = 1.0; 
+
+        
+
+    //* Distance table (inches)
+         
+        public static final double[] DISTANCE_TABLE = {
+            60,    // Very close
+            80,    // Close
+            100,   // Medium-close
+            120,   // Medium
+            140,   // Medium-far
+            160,   // Far
+            180,   // Very far
+            200    // Maximum range
+        };
+        
+        /**
+         * RPM table (matches distance table)
+         */
+        public static final double[] RPM_TABLE = {
+            2500,  // 60 inches
+            2700,  // 80 inches
+            2900,  // 100 inches
+            3100,  // 120 inches
+            3300,  // 140 inches
+            3500,  // 160 inches
+            3700,  // 180 inches
+            3900   // 200 inches
+        };
+        
+        /**
+         * Hood position table (matches distance table)
+         * Range: -1.0 (steep) to +1.0 (flat)
+         */
+        public static final double[] HOOD_TABLE = {
+            -0.8,  // 60 inches - steep angle
+            -0.6,  // 80 inches
+            -0.4,  // 100 inches
+            -0.2,  // 120 inches
+            0.0,   // 140 inches
+            0.1,   // 160 inches
+            0.2,   // 180 inches
+            0.3    // 200 inches - flat angle
+        };
+    
+  }
+
   public static final class ElevatorConstants {
 
     public static int ELEV_LEFT_ID = 14;
@@ -151,6 +226,7 @@ public final class Constants {
     public static final double GEAR_RATIO = 1.5; 
 
   }
+
 
   public static final class FieldConstants{
     // AUTO 
